@@ -1,0 +1,22 @@
+{
+  "name": "smartnap",
+  "version": "1.0.0",
+  "description": "SmartNap - siesta inteligente",
+  "main": "page/index/index.page.js",
+  "scripts": {
+    "dev": "zeus dev",
+    "build": "zeus build",
+    "clean": "zeus clean"
+  },
+  "author": "Alejandro",
+  "license": "MIT",
+  "devDependencies": {
+    "@zeppos/device-types": "^3.0.0"
+  },
+  "zeppos": {
+    "runtime": "4.0",
+    "sdk": "4.0.0",
+    "platform": "r",
+    "resolution": 480
+  }
+}
