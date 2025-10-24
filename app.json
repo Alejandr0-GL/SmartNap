@@ -25,8 +25,17 @@
       "module": {
         "page": {
           "pages": [
-            "page/index/index.page"
-          ]
+            "page/index/index.page",
+            "page/alarm/alarm.page",
+            "page/settime/settime.page"
+          ],
+          "resources": {
+        "base": {
+          "color": "#ffffff",
+          "icon": "icon.png"
+        },
+        "path": "assets"
+      }
         }
       },
       "platforms": [
