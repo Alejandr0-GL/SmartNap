@@ -1,10 +1,8 @@
-import { back } from '@zos/router'
 import { createWidget, widget, align, prop } from '@zos/ui'
 
 const widgets = {}
 
 export const render = () => {
-  console.log('Render ejecutado ✅')
 
   createWidget(widget.FILL_RECT, {
     x: 0,
@@ -44,7 +42,7 @@ export const render = () => {
     text_size: 60,
     align_h: align.CENTER_H,
     color: 0xffffff,
-    text: '00'
+    text: selectedHour
   })
   widgets.separator = createWidget(widget.TEXT, {
     x: 230,
@@ -65,53 +63,30 @@ export const render = () => {
     text_size: 60,
     align_h: align.CENTER_H,
     color: 0xffffff,
-    text: '30'
+    text: selectedMinute
   })
 
-  widgets.cruz = createWidget(widget.FILL_RECT, {
-    x: 240,
-    y: 0,
-    w: 1,
-    h: 480,
-    text_size: 2,
-    align_h: align.CENTER_H,
-    color: 0xffffff,
-    text: '30'
-  })
+  // widgets.cruz = createWidget(widget.FILL_RECT, {
+  //   x: 240,
+  //   y: 0,
+  //   w: 1,
+  //   h: 480,
+  //   text_size: 2,
+  //   align_h: align.CENTER_H,
+  //   color: 0xffffff,
+  //   text: '30'
+  // })
 
-  widgets.cruz = createWidget(widget.FILL_RECT, {
-    x: 0,
-    y: 240,
-    w: 480,
-    h: 1,
-    text_size: 2,
-    align_h: align.CENTER_H,
-    color: 0xffffff,
-    text: '30'
-  })
-
-  widgets.cruz = createWidget(widget.FILL_RECT, {
-    x: 140,
-    y: 0,
-    w: 1,
-    h: 480,
-    text_size: 2,
-    align_h: align.CENTER_H,
-    color: 0xffffff,
-    text: '30'
-  })
-
-    widgets.cruz = createWidget(widget.FILL_RECT, {
-    x: 339,
-    y: 0,
-    w: 1,
-    h: 480,
-    text_size: 2,
-    align_h: align.CENTER_H,
-    color: 0xffffff,
-    text: '30'
-  })
-
+  // widgets.cruz = createWidget(widget.FILL_RECT, {
+  //   x: 0,
+  //   y: 240,
+  //   w: 480,
+  //   h: 1,
+  //   text_size: 2,
+  //   align_h: align.CENTER_H,
+  //   color: 0xffffff,
+  //   text: '30'
+  // })
 
 
   // widgets.hourClickArea = createWidget(widget.BUTTON, {
@@ -134,9 +109,13 @@ export const render = () => {
     h: 50,
     radius: 25,
     text: 'Iniciar',
-    color: 0x00ff00,
+    color: 0x0023e9ff,
     text_size: 24
   })
+}
+
+export const getSelectedTime = () => {
+  return { hour: selectedHour, minute: selectedMinute }
 }
 
 export const getWidget = (name) => widgets[name]
