@@ -12,7 +12,7 @@
     "vender": "zepp",
     "description": "Smart nap and alarm"
   },
-  "permissions": [],
+  "permissions": ["device:os.alarm", "device:os.notification"],
   "runtime": {
     "apiVersion": {
       "compatible": "4.0",
@@ -27,7 +27,8 @@
           "pages": [
             "page/index/index.page",
             "page/alarm/alarm.page",
-            "page/settime/settime.page"
+            "page/settime/settime.page",
+            "page/confirm/confirm.page"
           ],
           "resources": {
         "base": {

@@ -1,4 +1,4 @@
-import { render, getWidget } from './settime.page.r.layout'
+import { render, getWidget, setSelectedTime } from './settime.page.r.layout'
 import { event } from '@zos/ui'
 import { getSelectedTime } from './settime.page.r.layout'
 import { push } from '@zos/router'
@@ -19,11 +19,9 @@ Page({
       parsedParams = params
     }
     if (parsedParams) {
-      selectedHour = parsedParams.hour
-      selectedMinute = parsedParams.minute
+      setSelectedTime({ hour: parsedParams.hour, minute: parsedParams.minute })
     } else {
-      selectedHour = '00'
-      selectedMinute = '00'
+      setSelectedTime({ hour: '00', minute: '00' })
     }
     
     render()
@@ -32,10 +30,14 @@ Page({
 
   initListeners() {
 
-    getWidget('saveBtn').addEventListener(event.CLICK_UP, () => {
+    const saveBtn = getWidget('saveBtn')
+    if (!saveBtn) return
+
+    saveBtn.addEventListener(event.CLICK_UP, () => {
 
       // Aquí puedes guardar los valores si quieres que se reflejen al volver
       const selectedTime = getSelectedTime()
+      
       push({
         url: 'page/index/index.page',
         params: JSON.stringify({ hour: selectedTime.hour, minute: selectedTime.minute })
