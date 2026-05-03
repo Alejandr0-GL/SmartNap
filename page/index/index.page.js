@@ -1,10 +1,8 @@
-import { render, getWidget } from './index.page.r.layout'
+import { render, getWidget, getSelectedTime, setSelectedTime } from './index.page.r.layout'
 import { event, prop } from '@zos/ui'
 import { createSensor, id } from '@zos/sensor'
 import { showToast} from '@zos/app'
 import { push } from '@zos/router'
-
-import { getSelectedTime } from './index.page.r.layout'
 
 import { set } from '@zos/alarm'
 import { Time } from '@zos/sensor'
@@ -28,17 +26,16 @@ Page({
     }
 
     if (parsedParams) {
-      selectedHour = parsedParams.hour
-      selectedMinute = parsedParams.minute
+      setSelectedTime({ hour: parsedParams.hour, minute: parsedParams.minute })
     } else {
-      selectedHour = '00'
-      selectedMinute = '00'
+      setSelectedTime({ hour: '00', minute: '00' })
     }
 
     this.asleep = false
     render() // dibuja el layout
-    getWidget('hourDurationValue').setProperty(prop.TEXT, selectedHour)
-    getWidget('minutesDurationValue').setProperty(prop.TEXT, selectedMinute)
+    const currentTime = getSelectedTime()
+    getWidget('hourDurationValue').setProperty(prop.TEXT, currentTime.hour)
+    getWidget('minutesDurationValue').setProperty(prop.TEXT, currentTime.minute)
     this.initListeners()
   },
 
@@ -85,10 +82,14 @@ Page({
       // Para alarmas por duracion, basta sumar a UTC
       const totalSeconds = utcSeconds + selectedTimeSeconds
       
+      const displayHour = Math.floor(targetLocalSeconds / 3600).toString().padStart(2, '0')
+      const displayMinute = Math.floor((targetLocalSeconds % 3600) / 60).toString().padStart(2, '0')
+
       //Configura la alarma con el tiempo total en segundos como lo pide la API de alarma del reloj
       const option = {
         url: 'page/alarm/alarm.page',
-        time: totalSeconds //Este tiempo va en segundos mediante un conversor de tiempo unix
+        time: totalSeconds, //Este tiempo va en segundos mediante un conversor de tiempo unix
+        params: JSON.stringify({ hour: displayHour, minute: displayMinute })
       }
       const id = set(option)
       console.log("Estado de la alarma:",id);
@@ -96,9 +97,6 @@ Page({
 
       const allAlarms = getAllAlarms()
       console.log('Alarmas actuales:', allAlarms)
-
-      const displayHour = Math.floor(targetLocalSeconds / 3600).toString().padStart(2, '0')
-      const displayMinute = Math.floor((targetLocalSeconds % 3600) / 60).toString().padStart(2, '0')
       push({
         url: 'page/confirm/confirm.page',
         params: JSON.stringify({
