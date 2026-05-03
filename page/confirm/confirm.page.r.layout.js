@@ -49,9 +49,11 @@ export const render = ({ timeText = '00:00', alarmIdText = '' } = {}) => {
     w: 200,
     h: 56,
     radius: 28,
-    text: 'OK',
-    color: 0x333333,
-    text_size: 24
+    text: 'Confirmar',
+    color: 0xFFFFFF,
+    text_size: 24,
+    normal_color: 0x333333,
+    press_color: 0x1E1E1E
   })
 }
 

@@ -1,6 +1,8 @@
 import { createWidget, widget, align, prop } from '@zos/ui'
 
 const widgets = {}
+let selectedHour = '00'
+let selectedMinute = '00'
 
 export const render = () => {
 
@@ -39,7 +41,7 @@ export const render = () => {
     y: 197,
     w: 100,
     h: 100,
-    text_size: 60,
+    text_size: 76,
     align_h: align.CENTER_H,
     color: 0xffffff,
     text: selectedHour
@@ -49,7 +51,7 @@ export const render = () => {
     y: 191,
     w: 20,
     h: 100,
-    text_size: 60,
+    text_size: 76,
     align_h: align.CENTER_H,
     color: 0xffffff,
     text: ':'
@@ -60,7 +62,7 @@ export const render = () => {
     y: 197,
     w: 100,
     h: 100,
-    text_size: 60,
+    text_size: 76,
     align_h: align.CENTER_H,
     color: 0xffffff,
     text: selectedMinute
@@ -109,13 +111,20 @@ export const render = () => {
     h: 50,
     radius: 25,
     text: 'Iniciar',
-    color: 0x0023e9ff,
-    text_size: 24
+    color: 0xFFFFFF,
+    text_size: 24,
+    normal_color: 0x333333,
+    press_color: 0x1E1E1E
   })
 }
 
 export const getSelectedTime = () => {
   return { hour: selectedHour, minute: selectedMinute }
+}
+
+export const setSelectedTime = ({ hour, minute }) => {
+  selectedHour = (hour ?? '00').toString().padStart(2, '0')
+  selectedMinute = (minute ?? '00').toString().padStart(2, '0')
 }
 
 export const getWidget = (name) => widgets[name]
